@@ -200,8 +200,8 @@ export namespace ImageCreateParams {
     resolution?: '1k' | '2k' | '4k';
 
     /**
-     * A seed for reproducible generation. Only gen4_image and gen4_image_turbo accept
-     * this field.
+     * A seed for reproducible generation. Models that do not accept a seed, or whose
+     * seed range does not include this value, are excluded.
      */
     seed?: number;
   }

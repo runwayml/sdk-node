@@ -238,10 +238,12 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/organization/webapp/webapp.ts">WebappListMembersResponse</a></code>
 - <code><a href="./src/resources/organization/webapp/webapp.ts">WebappListUsageResponse</a></code>
 
 Methods:
 
+- <code title="get /v1/organization/webapp/members">client.organization.webapp.<a href="./src/resources/organization/webapp/webapp.ts">listMembers</a>({ ...params }) -> WebappListMembersResponsesCursorPage</code>
 - <code title="get /v1/organization/webapp/usage">client.organization.webapp.<a href="./src/resources/organization/webapp/webapp.ts">listUsage</a>({ ...params }) -> WebappListUsageResponsesCursorPage</code>
 
 ### AuditLogs

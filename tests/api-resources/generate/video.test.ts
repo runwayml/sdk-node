@@ -30,6 +30,7 @@ describe('resource video', () => {
         audio: true,
         contentModeration: { publicFigureThreshold: 'auto' },
         duration: 2,
+        hdr: true,
         keyframes: [
           {
             seconds: 0,
