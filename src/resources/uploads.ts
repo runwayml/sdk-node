@@ -7,11 +7,65 @@ import { toFile } from '../internal/to-file';
 import type { Fetch } from '../internal/builtin-types';
 import * as Errors from '../core/error';
 import { castToError } from '../internal/errors';
+import { sleep } from '../internal/utils/sleep';
 
 interface RunwayUploadStartedResponse {
   runwayUri: string;
   uploadUrl: string;
   fields: Record<string, string>;
+}
+
+/**
+ * Mirrors the status codes the client retries for API requests.
+ */
+function isRetryableStatus(status: number): boolean {
+  return status === 408 || status === 409 || status === 429 || status >= 500;
+}
+
+function isRetryableUploadError(error: unknown): boolean {
+  if (error instanceof Errors.APIConnectionError) {
+    // Includes APIConnectionTimeoutError.
+    return true;
+  }
+  return error instanceof Errors.APIError && error.status !== undefined && isRetryableStatus(error.status);
+}
+
+/**
+ * Same exponential backoff with jitter as the client's API request retries.
+ */
+function retryDelayMillis(retryCount: number): number {
+  const initialRetryDelay = 0.5;
+  const maxRetryDelay = 8.0;
+  const sleepSeconds = Math.min(initialRetryDelay * Math.pow(2, retryCount), maxRetryDelay);
+  const jitter = 1 - Math.random() * 0.25;
+  return sleepSeconds * jitter * 1000;
+}
+
+/**
+ * Uploads the file to the pre-signed storage URL, retrying on connection
+ * errors, timeouts, and retryable status codes. The pre-signed POST can be
+ * re-sent until its policy expires, so retries reuse the same URL and fields.
+ */
+async function uploadFileToStorageWithRetries(
+  uploadUrl: string,
+  fields: Record<string, string>,
+  file: File,
+  fileMetadata: string | undefined,
+  timeout: number | undefined,
+  fetch: Fetch,
+  maxRetries: number,
+): Promise<void> {
+  for (let retryCount = 0; ; retryCount++) {
+    try {
+      await uploadFileToStorage(uploadUrl, fields, file, fileMetadata, timeout, fetch);
+      return;
+    } catch (error) {
+      if (retryCount >= maxRetries || !isRetryableUploadError(error)) {
+        throw error;
+      }
+      await sleep(retryDelayMillis(retryCount));
+    }
+  }
 }
 
 async function uploadFileToStorage(
@@ -93,15 +147,17 @@ export class Uploads extends APIResource {
     });
 
     const timeout = options?.timeout ?? this._client.timeout;
+    const maxRetries = options?.maxRetries ?? this._client.maxRetries;
     // Access private fetch - using type assertion as it's needed for direct upload
     const fetch = (this._client as unknown as { fetch: Fetch }).fetch;
-    await uploadFileToStorage(
+    await uploadFileToStorageWithRetries(
       placeholder.uploadUrl,
       placeholder.fields,
       fileObj,
       fileMetadata,
       timeout,
       fetch,
+      maxRetries,
     );
 
     return { uri: placeholder.runwayUri };
