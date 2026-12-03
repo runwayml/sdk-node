@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.30.0](https://github.com/runwayml/sdk-node/compare/v4.29.0...v4.30.0) (2026-12-03)
+
+
+### Features
+
+* add Eleven v4 Turbo, Ideogram 4.6, and Kling 4 HDR and 4K ratios ([da2adec](https://github.com/runwayml/sdk-node/commit/da2adece5036c789b245df94aac92b863c8547dd))
+
 ## [4.29.0](https://github.com/runwayml/sdk-node/compare/v4.28.0...v4.29.0) (2026-11-20)
 
 ### Features
