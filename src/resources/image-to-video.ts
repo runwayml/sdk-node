@@ -2022,6 +2022,12 @@ export declare namespace ImageToVideoCreateParams {
     duration?: number;
 
     /**
+     * Generate 10-bit HDR output. Requires a 1080p or 4K ratio. Additional charges
+     * apply per output second. Defaults to false.
+     */
+    hdr?: boolean;
+
+    /**
      * A text prompt describing what should happen in the video.
      */
     promptText?: string;
@@ -2029,7 +2035,7 @@ export declare namespace ImageToVideoCreateParams {
     /**
      * Output quality tier. The video keeps the input media framing.
      */
-    ratio?: 'auto_720p' | 'auto_1080p';
+    ratio?: 'auto_720p' | 'auto_1080p' | 'auto_4k';
 
     /**
      * Images of characters, objects or styles to use in the video. Up to 10 images in

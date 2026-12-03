@@ -4,6 +4,9 @@ import { APIResource } from '../../core/resource';
 import * as WebappAPI from './webapp/webapp';
 import {
   Webapp,
+  WebappListMembersParams,
+  WebappListMembersResponse,
+  WebappListMembersResponsesCursorPage,
   WebappListUsageParams,
   WebappListUsageResponse,
   WebappListUsageResponsesCursorPage,
@@ -112,6 +115,9 @@ export interface OrganizationRetrieveUsageResponse {
    * The list of models with usage during the queried time range.
    */
   models: Array<
+    | 'trellis_2'
+    | 'hunyuan_3d_3_1_pro'
+    | 'tripo3d_h3_1'
     | 'gen4.5'
     | 'gen3a_turbo'
     | 'gen4_turbo'
@@ -148,6 +154,7 @@ export interface OrganizationRetrieveUsageResponse {
     | 'seed_audio'
     | 'eleven_v3'
     | 'eleven_v4'
+    | 'eleven_v4_turbo'
     | 'gemini_3.8_flash_tts'
     | 'gemini_3.8_flash_lite_tts'
     | 'eleven_text_to_sound_v2'
@@ -156,7 +163,6 @@ export interface OrganizationRetrieveUsageResponse {
     | 'eleven_voice_isolation'
     | 'eleven_voice_dubbing'
     | 'eleven_multilingual_sts_v2'
-    | 'eleven_scribe_v2'
     | 'gwm1_avatars'
     | 'gwm1_avatar_async_audio_to_video'
     | 'gwm1_avatar_async_text_to_video'
@@ -181,6 +187,7 @@ export interface OrganizationRetrieveUsageResponse {
     | 'bria_fibo_edit_1_5'
     | 'ideogram_4_0'
     | 'ideogram_4_5'
+    | 'ideogram_4_6'
     | 'magnific_precision_upscaler_v2'
     | 'magnific_video_upscaler_creative'
     | 'ruby'
@@ -258,6 +265,9 @@ export namespace OrganizationRetrieveUsageResponse {
        * The model that credits were spent on.
        */
       model:
+        | 'trellis_2'
+        | 'hunyuan_3d_3_1_pro'
+        | 'tripo3d_h3_1'
         | 'gen4.5'
         | 'gen3a_turbo'
         | 'gen4_turbo'
@@ -294,6 +304,7 @@ export namespace OrganizationRetrieveUsageResponse {
         | 'seed_audio'
         | 'eleven_v3'
         | 'eleven_v4'
+        | 'eleven_v4_turbo'
         | 'gemini_3.8_flash_tts'
         | 'gemini_3.8_flash_lite_tts'
         | 'eleven_text_to_sound_v2'
@@ -302,7 +313,6 @@ export namespace OrganizationRetrieveUsageResponse {
         | 'eleven_voice_isolation'
         | 'eleven_voice_dubbing'
         | 'eleven_multilingual_sts_v2'
-        | 'eleven_scribe_v2'
         | 'gwm1_avatars'
         | 'gwm1_avatar_async_audio_to_video'
         | 'gwm1_avatar_async_text_to_video'
@@ -327,6 +337,7 @@ export namespace OrganizationRetrieveUsageResponse {
         | 'bria_fibo_edit_1_5'
         | 'ideogram_4_0'
         | 'ideogram_4_5'
+        | 'ideogram_4_6'
         | 'magnific_precision_upscaler_v2'
         | 'magnific_video_upscaler_creative'
         | 'ruby'
@@ -437,8 +448,11 @@ export declare namespace Organization {
 
   export {
     Webapp as Webapp,
+    type WebappListMembersResponse as WebappListMembersResponse,
     type WebappListUsageResponse as WebappListUsageResponse,
+    type WebappListMembersResponsesCursorPage as WebappListMembersResponsesCursorPage,
     type WebappListUsageResponsesCursorPage as WebappListUsageResponsesCursorPage,
+    type WebappListMembersParams as WebappListMembersParams,
     type WebappListUsageParams as WebappListUsageParams,
   };
 }

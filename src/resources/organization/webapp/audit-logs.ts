@@ -44,6 +44,7 @@ export interface AuditLogRetrieveResponse {
    */
   action:
     | 'AgentArtifactCommentCreated'
+    | 'AgentArtifactCommentDeleted'
     | 'AgentArtifactCreated'
     | 'AgentArtifactVersionSaved'
     | 'AgentArtifactSessionAttached'
@@ -151,6 +152,7 @@ export interface AuditLogRetrieveResponse {
     | 'AdCreativeApprovalRevoked'
     | 'AdCreativeArchived'
     | 'AdCreativeUnarchived'
+    | 'AdCreativeCopyUpdated'
     | 'AdPublishBatchQueued'
     | 'AdPublishBatchCancelled'
     | 'AdPublishBatchRetried'
@@ -179,6 +181,8 @@ export interface AuditLogRetrieveResponse {
     | 'EnterpriseSpendCapEnforcementUpdated'
     | 'OnboardingBonusGranted'
     | 'PromotionCreditsGranted'
+    | 'CreditsGranted'
+    | 'SpendCapAmountChanged'
     | 'AwsMarketplaceEnterpriseSubscriptionLinked';
 
   /**
@@ -271,6 +275,10 @@ export namespace AuditLogRetrieveResponse {
 
     'Ad review request ID'?: string;
 
+    'Ad revision ID'?: string;
+
+    'Ad revision number'?: string;
+
     'Ad sync end date'?: string;
 
     'Ad sync run ID'?: string;
@@ -339,6 +347,10 @@ export namespace AuditLogRetrieveResponse {
 
     Connector?: string;
 
+    'Contract end'?: string;
+
+    'Contract start'?: string;
+
     'Creatives cancelled'?: number;
 
     'Creatives queued'?: number;
@@ -367,6 +379,8 @@ export namespace AuditLogRetrieveResponse {
 
     'Files moved'?: number;
 
+    'From workspace'?: string;
+
     'From workspace ID'?: number;
 
     'Group name'?: string;
@@ -394,6 +408,8 @@ export namespace AuditLogRetrieveResponse {
     Method?: string;
 
     Model?: string;
+
+    'Models changed'?: Array<string>;
 
     'New email'?: string;
 
@@ -424,6 +440,8 @@ export namespace AuditLogRetrieveResponse {
     'Previous project credit cap'?: number | null;
 
     'Previous role'?: string | null;
+
+    'Previous spend cap'?: number;
 
     'Previous text'?: string;
 
@@ -487,6 +505,8 @@ export namespace AuditLogRetrieveResponse {
 
     'Spend cap change'?: number;
 
+    'Spend cap used'?: number;
+
     'Status after'?: string;
 
     'Status before'?: string;
@@ -500,6 +520,8 @@ export namespace AuditLogRetrieveResponse {
     'Target member'?: string | null;
 
     'Task ID'?: string;
+
+    'To workspace'?: string;
 
     'To workspace ID'?: number;
 
@@ -529,6 +551,7 @@ export interface AuditLogListResponse {
    */
   action:
     | 'AgentArtifactCommentCreated'
+    | 'AgentArtifactCommentDeleted'
     | 'AgentArtifactCreated'
     | 'AgentArtifactVersionSaved'
     | 'AgentArtifactSessionAttached'
@@ -636,6 +659,7 @@ export interface AuditLogListResponse {
     | 'AdCreativeApprovalRevoked'
     | 'AdCreativeArchived'
     | 'AdCreativeUnarchived'
+    | 'AdCreativeCopyUpdated'
     | 'AdPublishBatchQueued'
     | 'AdPublishBatchCancelled'
     | 'AdPublishBatchRetried'
@@ -664,6 +688,8 @@ export interface AuditLogListResponse {
     | 'EnterpriseSpendCapEnforcementUpdated'
     | 'OnboardingBonusGranted'
     | 'PromotionCreditsGranted'
+    | 'CreditsGranted'
+    | 'SpendCapAmountChanged'
     | 'AwsMarketplaceEnterpriseSubscriptionLinked';
 
   /**
@@ -725,6 +751,10 @@ export namespace AuditLogListResponse {
     'Ad review batch ID'?: string;
 
     'Ad review request ID'?: string;
+
+    'Ad revision ID'?: string;
+
+    'Ad revision number'?: string;
 
     'Ad sync end date'?: string;
 
@@ -794,6 +824,10 @@ export namespace AuditLogListResponse {
 
     Connector?: string;
 
+    'Contract end'?: string;
+
+    'Contract start'?: string;
+
     'Creatives cancelled'?: number;
 
     'Creatives queued'?: number;
@@ -822,6 +856,8 @@ export namespace AuditLogListResponse {
 
     'Files moved'?: number;
 
+    'From workspace'?: string;
+
     'From workspace ID'?: number;
 
     'Group name'?: string;
@@ -849,6 +885,8 @@ export namespace AuditLogListResponse {
     Method?: string;
 
     Model?: string;
+
+    'Models changed'?: Array<string>;
 
     'New email'?: string;
 
@@ -879,6 +917,8 @@ export namespace AuditLogListResponse {
     'Previous project credit cap'?: number | null;
 
     'Previous role'?: string | null;
+
+    'Previous spend cap'?: number;
 
     'Previous text'?: string;
 
@@ -942,6 +982,8 @@ export namespace AuditLogListResponse {
 
     'Spend cap change'?: number;
 
+    'Spend cap used'?: number;
+
     'Status after'?: string;
 
     'Status before'?: string;
@@ -955,6 +997,8 @@ export namespace AuditLogListResponse {
     'Target member'?: string | null;
 
     'Task ID'?: string;
+
+    'To workspace'?: string;
 
     'To workspace ID'?: number;
 
@@ -992,10 +1036,11 @@ export interface AuditLogListParams extends CursorPageParams {
   /**
    * Restrict results to these audit log actions, as a comma-separated list of up to
    * 50 actions. Allowed values: `AgentArtifactCommentCreated`,
-   * `AgentArtifactCreated`, `AgentArtifactVersionSaved`,
-   * `AgentArtifactSessionAttached`, `AgentArtifactSessionDetached`, `UserLogin`,
-   * `PasswordChanged`, `EmailChangeRequested`, `EmailChanged`, `UserRegistered`,
-   * `UserAccountDeleted`, `WorkspaceCreated`, `WorkspaceDeleted`, `MemberInvited`,
+   * `AgentArtifactCommentDeleted`, `AgentArtifactCreated`,
+   * `AgentArtifactVersionSaved`, `AgentArtifactSessionAttached`,
+   * `AgentArtifactSessionDetached`, `UserLogin`, `PasswordChanged`,
+   * `EmailChangeRequested`, `EmailChanged`, `UserRegistered`, `UserAccountDeleted`,
+   * `WorkspaceCreated`, `WorkspaceDeleted`, `MemberInvited`,
    * `MemberInviteReminderSent`, `MemberRemoved`, `MemberRoleChanged`,
    * `InviteAccepted`, `MemberJoinedViaDomain`, `TeamSettingsUpdated`,
    * `InviteLinkToggled`, `UserGroupCreated`, `UserGroupUpdated`, `UserGroupDeleted`,
@@ -1030,20 +1075,21 @@ export interface AuditLogListParams extends CursorPageParams {
    * `AdConnectionDisconnected`, `AdWorkspaceOnboardingUpdated`,
    * `AdCreativeReviewSubmitted`, `AdCreativeReviewCancelled`,
    * `AdCreativeReviewDecided`, `AdCreativeApprovalRevoked`, `AdCreativeArchived`,
-   * `AdCreativeUnarchived`, `AdPublishBatchQueued`, `AdPublishBatchCancelled`,
-   * `AdPublishBatchRetried`, `AdStatusChanged`, `AdCampaignSetupDrafted`,
-   * `AdCampaignSetupDiscarded`, `AdCampaignSetupConfirmed`,
-   * `AdCampaignSetupCancelled`, `AdCampaignSetupRetried`,
-   * `OrganizationSettingsUpdated`, `OrganizationDisabledModelsUpdated`,
-   * `OrganizationAgentSandboxUpdated`, `OrganizationApiAccountReleased`,
-   * `OrganizationApiAccountMemberInvited`,
+   * `AdCreativeUnarchived`, `AdCreativeCopyUpdated`, `AdPublishBatchQueued`,
+   * `AdPublishBatchCancelled`, `AdPublishBatchRetried`, `AdStatusChanged`,
+   * `AdCampaignSetupDrafted`, `AdCampaignSetupDiscarded`,
+   * `AdCampaignSetupConfirmed`, `AdCampaignSetupCancelled`,
+   * `AdCampaignSetupRetried`, `OrganizationSettingsUpdated`,
+   * `OrganizationDisabledModelsUpdated`, `OrganizationAgentSandboxUpdated`,
+   * `OrganizationApiAccountReleased`, `OrganizationApiAccountMemberInvited`,
    * `OrganizationApiAccountMemberRoleChanged`,
    * `OrganizationApiAccountMemberRemoved`, `WorkspaceCountryLockUpdated`,
    * `WorkspaceTagCreated`, `WorkspaceTagUpdated`, `WorkspaceTagDeleted`,
    * `WorkspaceTagAssigned`, `WorkspaceTagUnassigned`, `MeteredBillingConfigUpdated`,
    * `MeteredBillingRefillTriggered`, `MeteredBillingRetryTriggered`,
    * `EnterpriseSpendCapEnforcementUpdated`, `OnboardingBonusGranted`,
-   * `PromotionCreditsGranted`, `AwsMarketplaceEnterpriseSubscriptionLinked`.
+   * `PromotionCreditsGranted`, `CreditsGranted`, `SpendCapAmountChanged`,
+   * `AwsMarketplaceEnterpriseSubscriptionLinked`.
    */
   actions?: string;
 

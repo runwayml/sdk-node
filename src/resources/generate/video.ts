@@ -189,6 +189,12 @@ export namespace VideoCreateParams {
     duration?: number;
 
     /**
+     * Request 10-bit HDR output. Only HDR-capable models are eligible; use 1080p or 4k
+     * resolution. Additional charges apply.
+     */
+    hdr?: boolean;
+
+    /**
      * Timed guidance images for video restyle. Requires a source video; unsupported
      * models are excluded.
      */

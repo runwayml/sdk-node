@@ -10,7 +10,10 @@ export {
 } from './audit-logs';
 export {
   Webapp,
+  type WebappListMembersResponse,
   type WebappListUsageResponse,
+  type WebappListMembersParams,
   type WebappListUsageParams,
+  type WebappListMembersResponsesCursorPage,
   type WebappListUsageResponsesCursorPage,
 } from './webapp';

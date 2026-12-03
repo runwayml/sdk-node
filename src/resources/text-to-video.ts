@@ -1718,8 +1718,14 @@ export declare namespace TextToVideoCreateParams {
     duration?: number;
 
     /**
+     * Generate 10-bit HDR output. Requires a 1080p or 4K ratio. Additional charges
+     * apply per output second. Defaults to false.
+     */
+    hdr?: boolean;
+
+    /**
      * The target output size. Use a pixel ratio such as `1280:720` or `auto_720p` /
-     * `auto_1080p` for adaptive framing.
+     * `auto_1080p` / `auto_4k` for adaptive framing.
      */
     ratio?:
       | '1280:720'
@@ -1730,8 +1736,13 @@ export declare namespace TextToVideoCreateParams {
       | '1080:1920'
       | '1440:1440'
       | '2200:940'
+      | '3840:2160'
+      | '2160:3840'
+      | '2880:2880'
+      | '4396:1884'
       | 'auto_720p'
-      | 'auto_1080p';
+      | 'auto_1080p'
+      | 'auto_4k';
 
     /**
      * Images of characters, objects or styles to use in the video. Up to 10 images in

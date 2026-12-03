@@ -71,6 +71,7 @@ This affects the following methods:
 - `client.routers.list()`
 - `client.routers.listRequests()`
 - `client.organization.retrieveUsage()`
+- `client.organization.webapp.listMembers()`
 - `client.organization.webapp.auditLogs.retrieve()`
 - `client.organization.webapp.auditLogs.list()`
 - `client.avatars.update()`

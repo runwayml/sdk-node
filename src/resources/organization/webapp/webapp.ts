@@ -17,6 +17,22 @@ export class Webapp extends APIResource {
   auditLogs: AuditLogsAPI.AuditLogs = new AuditLogsAPI.AuditLogs(this._client);
 
   /**
+   * List the members of the linked Runway workspaces you administer, one row per
+   * member per workspace, including pending invites and members who were removed.
+   * Ordered by `membershipId`. Authorized via the account link between this API
+   * project and the workspace.
+   */
+  listMembers(
+    query: WebappListMembersParams | null | undefined = {},
+    options?: RequestOptions,
+  ): PagePromise<WebappListMembersResponsesCursorPage, WebappListMembersResponse> {
+    return this._client.getAPIList('/v1/organization/webapp/members', CursorPage<WebappListMembersResponse>, {
+      query,
+      ...options,
+    });
+  }
+
+  /**
    * List per-generation credit-usage rows for the linked Runway workspaces you
    * administer, newest first. Unlike `/v1/organization/usage` (this API project's
    * own usage), this reports usage from the workspace linked to this API project.
@@ -33,7 +49,76 @@ export class Webapp extends APIResource {
   }
 }
 
+export type WebappListMembersResponsesCursorPage = CursorPage<WebappListMembersResponse>;
+
 export type WebappListUsageResponsesCursorPage = CursorPage<WebappListUsageResponse>;
+
+export interface WebappListMembersResponse {
+  /**
+   * Why the membership is `deactivated`. `removed`: the member was removed from the
+   * workspace. `invite_ended`: the invite was declined or revoked, which are
+   * recorded the same way. `suspended`: the user is suspended. `null` unless
+   * `status` is `deactivated`.
+   */
+  deactivationReason: 'removed' | 'invite_ended' | 'suspended' | null;
+
+  /**
+   * Approximately when the member was removed, or the invite was declined or
+   * revoked: the membership's last change. `null` when the membership was not ended,
+   * including for a suspended user.
+   */
+  deprovisionedAt: string | null;
+
+  /**
+   * Email of the member, or the email the invite was sent to.
+   */
+  email: string;
+
+  /**
+   * Last UTC date the member used Runway, on the web or mobile app and in any
+   * workspace. `null` when they never accepted the invite or have no recorded
+   * activity.
+   */
+  lastActiveDate: string | null;
+
+  /**
+   * Unique ID of the membership. Stable across requests, so use it to update a
+   * member's row between pulls.
+   */
+  membershipId: number;
+
+  /**
+   * When the member was added, or when the invite was sent.
+   */
+  provisionedAt: string;
+
+  /**
+   * Role in the workspace. `non-generating-admin` is a Billing Admin.
+   */
+  role: 'viewer' | 'editor' | 'admin' | 'non-generating-admin';
+
+  /**
+   * `active`: a member of the workspace. `invited`: invited, and the invite is not
+   * accepted yet. `deactivated`: no longer a member; `deactivationReason` says why.
+   */
+  status: 'active' | 'invited' | 'deactivated';
+
+  /**
+   * ID of the member's Runway user. It doesn't change when their email does. `null`
+   * for an invite to an email with no Runway account yet.
+   */
+  userId: number | null;
+
+  /**
+   * ID of the workspace.
+   */
+  workspaceId: number;
+
+  /**
+   * Name of the workspace.
+   */
+  workspaceName: string;
+}
 
 export interface WebappListUsageResponse {
   /**
@@ -145,6 +230,22 @@ export interface WebappListUsageResponse {
   workspaceName: string;
 }
 
+export interface WebappListMembersParams extends CursorPageParams {
+  /**
+   * Organization to report on. Optional when this API project is linked to a single
+   * organization; required when it is linked to more than one. If it is missing
+   * then, the 400 response lists the IDs and names of the linked organizations in
+   * `details.organizations`.
+   */
+  organizationId?: string;
+
+  /**
+   * Restrict results to these workspace IDs, as a comma-separated list of up to 50
+   * IDs. Defaults to every workspace you administer in the organization.
+   */
+  workspaceIds?: string;
+}
+
 export interface WebappListUsageParams extends CursorPageParams {
   /**
    * Start of the time window (inclusive), ISO-8601 datetime or date. A date means
@@ -178,8 +279,11 @@ Webapp.AuditLogs = AuditLogs;
 
 export declare namespace Webapp {
   export {
+    type WebappListMembersResponse as WebappListMembersResponse,
     type WebappListUsageResponse as WebappListUsageResponse,
+    type WebappListMembersResponsesCursorPage as WebappListMembersResponsesCursorPage,
     type WebappListUsageResponsesCursorPage as WebappListUsageResponsesCursorPage,
+    type WebappListMembersParams as WebappListMembersParams,
     type WebappListUsageParams as WebappListUsageParams,
   };
 

@@ -83,7 +83,8 @@ export type TextToImageCreateParams =
   | TextToImageCreateParams.Seedream5_5
   | TextToImageCreateParams.Seedream5_5Layers
   | TextToImageCreateParams.MinimaxH3Image
-  | TextToImageCreateParams.Gemini2_5Flash;
+  | TextToImageCreateParams.Gemini2_5Flash
+  | TextToImageCreateParams.Ideogram4_6;
 
 export declare namespace TextToImageCreateParams {
   export interface Gen4ImageTurbo {
@@ -1840,8 +1841,9 @@ export declare namespace TextToImageCreateParams {
 
     /**
      * The resolution of the output image, expressed as `<width>:<height>`. Use
-     * `auto_1k`, `auto_1.5k` or `auto_2k` to let the model pick the aspect ratio at a
-     * fixed resolution tier.
+     * `auto_1k`, `auto_1.5k`, `auto_2k` or `auto_4k` to let the model pick the aspect
+     * ratio at a fixed resolution tier. With `auto_4k`, the output takes the 4K aspect
+     * ratio nearest to the first reference image, or 1:1 without reference images.
      */
     ratio:
       | '1024:1024'
@@ -1868,9 +1870,18 @@ export declare namespace TextToImageCreateParams {
       | '2496:1664'
       | '1664:2496'
       | '3136:1344'
+      | '2880:2880'
+      | '3264:2448'
+      | '2448:3264'
+      | '3840:2160'
+      | '2160:3840'
+      | '3504:2336'
+      | '2336:3504'
+      | '4368:1872'
       | 'auto_1k'
       | 'auto_1.5k'
-      | 'auto_2k';
+      | 'auto_2k'
+      | 'auto_4k';
 
     /**
      * Whether the image has a transparent or an opaque background. A transparent
@@ -2093,6 +2104,123 @@ export declare namespace TextToImageCreateParams {
        * digits, and underscores (no hyphens or other punctuation).
        */
       tag?: string;
+    }
+  }
+
+  export interface Ideogram4_6 {
+    model: 'ideogram_4_6';
+
+    /**
+     * Describe the image to generate, or the changes to make to the first reference
+     * image.
+     */
+    promptText: string;
+
+    /**
+     * Use `transparent` to return a PNG with an alpha channel, or `opaque` for a solid
+     * background. Omit it to let the model decide. Not available with `maskUri` or
+     * `preciseEdit`.
+     */
+    background?: 'transparent' | 'opaque';
+
+    /**
+     * Precise-edit region: `none`, `auto` (requires `maskUri`), or
+     * `top,left,bottom,right` in original-image pixels, with exclusive maximum edges.
+     * A manual region preserves full resolution and all pixels outside it. All masked
+     * edit pixels must lie inside a manual region. Requires edit-window access.
+     */
+    contextWindow?: string;
+
+    /**
+     * Whether Ideogram rewrites the prompt to add detail before generating. Defaults
+     * to `auto`. Only `auto` is available with reference images.
+     */
+    magicPrompt?: 'auto' | 'on' | 'off';
+
+    /**
+     * A HTTPS URL, Runway upload URI, or base64 data URI (e.g.
+     * `data:image/png;base64,...`, up to 5MB) containing an encoded image. See
+     * [our docs](/assets/inputs#images) on image inputs for more information.
+     */
+    maskUri?: string;
+
+    /**
+     * The number of images to generate. Increasing this number will affect the number
+     * of credits consumed by the generation.
+     */
+    outputCount?: number;
+
+    /**
+     * When true, change part of the first reference image and keep its size. Requires
+     * at least one reference image, which may be up to 64 megapixels. Whole-image
+     * edits above 4,194,304 pixels are scaled down. Set `contextWindow` to edit a
+     * region at full source resolution.
+     */
+    preciseEdit?: boolean;
+
+    /**
+     * How much rendering effort the model spends on each image. Defaults to `medium`.
+     * Credits per image at 2K / 4K: `very_low` 1 (2K only), `low` 3 / 6, `medium` 6 /
+     * 12, `high` 10 / 20. With reference images or `preciseEdit`: `medium` 6 / 20,
+     * `high` 22 / 60. Edits that keep the source size are billed at 4K when the source
+     * is larger than 2048×2048 pixels.
+     */
+    quality?: 'very_low' | 'low' | 'medium' | 'high';
+
+    /**
+     * The resolution of the output image, expressed as `<width>:<height>`. Omit it or
+     * use `auto` to let the model choose a size around 2K. `4096:4096`, `4096:2304`,
+     * `2304:4096`, `4096:3072`, `3072:4096`, `3840:2560`, `2560:3840`, `3840:3072`,
+     * `3072:3840`, `4096:2048`, `2048:4096` are 4K and billed at the 4K price. Not
+     * available with `maskUri` or `preciseEdit`, which keep the size of the first
+     * reference image.
+     */
+    ratio?:
+      | 'auto'
+      | '2048:2048'
+      | '2560:1440'
+      | '1440:2560'
+      | '2304:1728'
+      | '1728:2304'
+      | '2496:1664'
+      | '1664:2496'
+      | '2240:1792'
+      | '1792:2240'
+      | '2880:1440'
+      | '1440:2880'
+      | '4096:4096'
+      | '4096:2304'
+      | '2304:4096'
+      | '4096:3072'
+      | '3072:4096'
+      | '3840:2560'
+      | '2560:3840'
+      | '3840:3072'
+      | '3072:3840'
+      | '4096:2048'
+      | '2048:4096';
+
+    /**
+     * Up to 5 images. The first image is the one being edited and the rest are
+     * references.
+     */
+    referenceImages?: Array<Ideogram4_6.ReferenceImage>;
+
+    /**
+     * A fixed seed reproduces the same result for the same request. Omit it for a
+     * random seed.
+     */
+    seed?: number;
+  }
+
+  export namespace Ideogram4_6 {
+    export interface ReferenceImage {
+      /**
+       * A HTTPS URL, Runway upload URI, or base64 data URI (e.g.
+       * `data:image/png;base64,...`, up to 5MB) containing an encoded image. See
+       * [our docs](/assets/inputs#images) on image inputs for more information.
+       */
+      uri: string;
     }
   }
 }
