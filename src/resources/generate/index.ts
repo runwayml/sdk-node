@@ -9,4 +9,5 @@ export {
 } from './audio';
 export { Generate } from './generate';
 export { Image, type ImageCreateResponse, type ImageCreateParams } from './image';
+export { Mesh, type MeshCreateResponse, type MeshCreateParams } from './mesh';
 export { Video, type VideoCreateResponse, type VideoCreateParams } from './video';
