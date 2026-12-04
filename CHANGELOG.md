@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.31.2](https://github.com/runwayml/sdk-node/compare/v4.31.1...v4.31.2) (2026-12-04)
+
+
+### Chores
+
+* regenerate SDKs ([0ba3953](https://github.com/runwayml/sdk-node/commit/0ba3953c966b152aa790dd9c9cfe8c22e49cc118))
+
 ## [4.31.1](https://github.com/runwayml/sdk-node/compare/v4.31.0...v4.31.1) (2026-12-04)
 
 
