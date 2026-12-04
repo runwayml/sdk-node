@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.31.0](https://github.com/runwayml/sdk-node/compare/v4.30.0...v4.31.0) (2026-12-04)
+
+
+### Features
+
+* add `generate.mesh.create()` ([a0e924c](https://github.com/runwayml/sdk-node/commit/a0e924c8d675d6f149b82bc20fffc68546ffe524))
+* add `imageToMesh.create()` ([a0e924c](https://github.com/runwayml/sdk-node/commit/a0e924c8d675d6f149b82bc20fffc68546ffe524))
+* add `modelCatalog.list()` ([a0e924c](https://github.com/runwayml/sdk-node/commit/a0e924c8d675d6f149b82bc20fffc68546ffe524))
+* add `textToMesh.create()` ([a0e924c](https://github.com/runwayml/sdk-node/commit/a0e924c8d675d6f149b82bc20fffc68546ffe524))
+* add 3D mesh generation and the model catalog ([a0e924c](https://github.com/runwayml/sdk-node/commit/a0e924c8d675d6f149b82bc20fffc68546ffe524))
+
 ## [4.30.0](https://github.com/runwayml/sdk-node/compare/v4.29.0...v4.30.0) (2026-12-03)
 
 
