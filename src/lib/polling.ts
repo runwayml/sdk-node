@@ -96,12 +96,11 @@ export function wrapAsWaitableResource<T extends { id: string }>(client: RunwayM
             setTimeout(resolve, POLL_TIME + Math.random() * POLL_JITTER - POLL_JITTER / 2),
           );
 
-        if (!skipInitialWait) {
-          await wait();
-        }
+        // Observe the create request right away so an immediate failure rejects here
+        // instead of surfacing as an unhandled rejection during the initial wait.
+        const [output] = await Promise.all([responsePromise, skipInitialWait ? undefined : wait()]);
 
         const { timeout = 60 * 10 * 1000 } = options ?? {};
-        const output = await responsePromise;
         const startTime = Date.now();
         let taskDetails: TaskRetrieveResponse;
         do {
@@ -154,12 +153,11 @@ export function wrapAsWaitableWorkflowInvocation<T extends { id: string }>(clien
             setTimeout(resolve, POLL_TIME + Math.random() * POLL_JITTER - POLL_JITTER / 2),
           );
 
-        if (!skipInitialWait) {
-          await wait();
-        }
+        // Observe the create request right away so an immediate failure rejects here
+        // instead of surfacing as an unhandled rejection during the initial wait.
+        const [output] = await Promise.all([responsePromise, skipInitialWait ? undefined : wait()]);
 
         const { timeout = 60 * 10 * 1000 } = options ?? {};
-        const output = await responsePromise;
         const startTime = Date.now();
         let details: WorkflowInvocationRetrieveResponse;
         do {
