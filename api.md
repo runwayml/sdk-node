@@ -89,6 +89,26 @@ Methods:
 
 - <code title="post /v1/text_to_music">client.textToMusic.<a href="./src/resources/text-to-music.ts">create</a>({ ...params }) -> TextToMusicCreateResponse</code>
 
+# TextToMesh
+
+Types:
+
+- <code><a href="./src/resources/text-to-mesh.ts">TextToMeshCreateResponse</a></code>
+
+Methods:
+
+- <code title="post /v1/text_to_mesh">client.textToMesh.<a href="./src/resources/text-to-mesh.ts">create</a>({ ...params }) -> TextToMeshCreateResponse</code>
+
+# ImageToMesh
+
+Types:
+
+- <code><a href="./src/resources/image-to-mesh.ts">ImageToMeshCreateResponse</a></code>
+
+Methods:
+
+- <code title="post /v1/image_to_mesh">client.imageToMesh.<a href="./src/resources/image-to-mesh.ts">create</a>({ ...params }) -> ImageToMeshCreateResponse</code>
+
 # CharacterPerformance
 
 Types:
@@ -202,6 +222,16 @@ Types:
 Methods:
 
 - <code title="post /v1/generate/audio">client.generate.audio.<a href="./src/resources/generate/audio.ts">create</a>({ ...params }) -> AudioCreateResponse</code>
+
+## Mesh
+
+Types:
+
+- <code><a href="./src/resources/generate/mesh.ts">MeshCreateResponse</a></code>
+
+Methods:
+
+- <code title="post /v1/generate/mesh">client.generate.mesh.<a href="./src/resources/generate/mesh.ts">create</a>({ ...params }) -> MeshCreateResponse</code>
 
 # Routers
 
@@ -384,6 +414,16 @@ Methods:
 - <code title="get /v1/workflows/{id}">client.workflows.<a href="./src/resources/workflows.ts">retrieve</a>(id) -> WorkflowRetrieveResponse</code>
 - <code title="get /v1/workflows">client.workflows.<a href="./src/resources/workflows.ts">list</a>() -> WorkflowListResponse</code>
 - <code title="post /v1/workflows/{id}">client.workflows.<a href="./src/resources/workflows.ts">run</a>(id, { ...params }) -> WorkflowRunResponse</code>
+
+# ModelCatalog
+
+Types:
+
+- <code><a href="./src/resources/model-catalog.ts">ModelCatalogListResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/model_catalog">client.modelCatalog.<a href="./src/resources/model-catalog.ts">list</a>() -> ModelCatalogListResponse</code>
 
 # WorkflowInvocations
 

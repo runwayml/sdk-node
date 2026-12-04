@@ -37,6 +37,7 @@ export {
   type DocumentListResponsesCursorPage,
 } from './documents';
 export { Generate } from './generate/generate';
+export { ImageToMesh, type ImageToMeshCreateResponse, type ImageToMeshCreateParams } from './image-to-mesh';
 export {
   ImageToVector,
   type ImageToVectorCreateResponse,
@@ -52,6 +53,7 @@ export {
   type ImageUpscaleCreateResponse,
   type ImageUpscaleCreateParams,
 } from './image-upscale';
+export { ModelCatalog, type ModelCatalogListResponse } from './model-catalog';
 export {
   Organization,
   type OrganizationRetrieveResponse,
@@ -104,6 +106,7 @@ export {
 } from './speech-to-speech';
 export { Tasks, type TaskRetrieveResponse } from './tasks';
 export { TextToImage, type TextToImageCreateResponse, type TextToImageCreateParams } from './text-to-image';
+export { TextToMesh, type TextToMeshCreateResponse, type TextToMeshCreateParams } from './text-to-mesh';
 export { TextToMusic, type TextToMusicCreateResponse, type TextToMusicCreateParams } from './text-to-music';
 export {
   TextToSpeech,

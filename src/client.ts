@@ -55,6 +55,7 @@ import {
   DocumentUpdateParams,
   Documents,
 } from './resources/documents';
+import { ImageToMesh, ImageToMeshCreateParams, ImageToMeshCreateResponse } from './resources/image-to-mesh';
 import {
   ImageToVector,
   ImageToVectorCreateParams,
@@ -70,6 +71,7 @@ import {
   ImageUpscaleCreateParams,
   ImageUpscaleCreateResponse,
 } from './resources/image-upscale';
+import { ModelCatalog, ModelCatalogListResponse } from './resources/model-catalog';
 import {
   DeprecatedLivekit,
   RealtimeSessionCreateParams,
@@ -116,6 +118,7 @@ import {
 } from './resources/speech-to-speech';
 import { TaskRetrieveResponse, Tasks } from './resources/tasks';
 import { TextToImage, TextToImageCreateParams, TextToImageCreateResponse } from './resources/text-to-image';
+import { TextToMesh, TextToMeshCreateParams, TextToMeshCreateResponse } from './resources/text-to-mesh';
 import { TextToMusic, TextToMusicCreateParams, TextToMusicCreateResponse } from './resources/text-to-music';
 import {
   TextToSpeech,
@@ -977,6 +980,14 @@ export class RunwayML {
   /**
    * These endpoints all kick off tasks to create generations.
    */
+  textToMesh: API.TextToMesh = new API.TextToMesh(this);
+  /**
+   * These endpoints all kick off tasks to create generations.
+   */
+  imageToMesh: API.ImageToMesh = new API.ImageToMesh(this);
+  /**
+   * These endpoints all kick off tasks to create generations.
+   */
   characterPerformance: API.CharacterPerformance = new API.CharacterPerformance(this);
   /**
    * These endpoints all kick off tasks to create generations.
@@ -1018,6 +1029,7 @@ export class RunwayML {
   voices: API.Voices = new API.Voices(this);
   uploads: API.Uploads = new API.Uploads(this);
   workflows: API.Workflows = new API.Workflows(this);
+  modelCatalog: API.ModelCatalog = new API.ModelCatalog(this);
   workflowInvocations: API.WorkflowInvocations = new API.WorkflowInvocations(this);
 }
 
@@ -1030,6 +1042,8 @@ RunwayML.TextToVideo = TextToVideo;
 RunwayML.TextToImage = TextToImage;
 RunwayML.ImageToVector = ImageToVector;
 RunwayML.TextToMusic = TextToMusic;
+RunwayML.TextToMesh = TextToMesh;
+RunwayML.ImageToMesh = ImageToMesh;
 RunwayML.CharacterPerformance = CharacterPerformance;
 RunwayML.TextToSpeech = TextToSpeech;
 RunwayML.SoundEffect = SoundEffect;
@@ -1050,6 +1064,7 @@ RunwayML.Recipes = Recipes;
 RunwayML.Voices = Voices;
 RunwayML.Uploads = Uploads;
 RunwayML.Workflows = Workflows;
+RunwayML.ModelCatalog = ModelCatalog;
 RunwayML.WorkflowInvocations = WorkflowInvocations;
 
 export declare namespace RunwayML {
@@ -1106,6 +1121,18 @@ export declare namespace RunwayML {
     TextToMusic as TextToMusic,
     type TextToMusicCreateResponse as TextToMusicCreateResponse,
     type TextToMusicCreateParams as TextToMusicCreateParams,
+  };
+
+  export {
+    TextToMesh as TextToMesh,
+    type TextToMeshCreateResponse as TextToMeshCreateResponse,
+    type TextToMeshCreateParams as TextToMeshCreateParams,
+  };
+
+  export {
+    ImageToMesh as ImageToMesh,
+    type ImageToMeshCreateResponse as ImageToMeshCreateResponse,
+    type ImageToMeshCreateParams as ImageToMeshCreateParams,
   };
 
   export {
@@ -1272,6 +1299,8 @@ export declare namespace RunwayML {
     type WorkflowRunResponse as WorkflowRunResponse,
     type WorkflowRunParams as WorkflowRunParams,
   };
+
+  export { ModelCatalog as ModelCatalog, type ModelCatalogListResponse as ModelCatalogListResponse };
 
   export {
     WorkflowInvocations as WorkflowInvocations,
