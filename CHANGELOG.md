@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.31.1](https://github.com/runwayml/sdk-node/compare/v4.31.0...v4.31.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **client:** surface create errors from waitForTaskOutput immediately ([0304286](https://github.com/runwayml/sdk-node/commit/0304286428017983a12837736f8ff5e2dd0cd7ae))
+
 ## [4.31.0](https://github.com/runwayml/sdk-node/compare/v4.30.0...v4.31.0) (2026-12-04)
 
 
