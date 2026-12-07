@@ -18,7 +18,9 @@ export class TaskFailedError extends Error {
 export class TaskTimedOutError extends Error {
   taskDetails: TaskRetrieveResponse;
   constructor(taskDetails: TaskRetrieveResponse) {
-    super('Task timed out');
+    super(
+      `Task ${taskDetails.id} timed out (status ${taskDetails.status}). The task may still be running on the server; retrieve it with client.tasks.retrieve('${taskDetails.id}').`,
+    );
     this.taskDetails = taskDetails;
     this.name = 'TaskTimedOutError';
   }
