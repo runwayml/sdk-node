@@ -196,7 +196,7 @@ export namespace AvatarCreateResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -228,7 +228,8 @@ export namespace AvatarCreateResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -335,7 +336,7 @@ export namespace AvatarCreateResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -367,7 +368,8 @@ export namespace AvatarCreateResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -480,7 +482,7 @@ export namespace AvatarCreateResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -512,7 +514,8 @@ export namespace AvatarCreateResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -629,7 +632,7 @@ export namespace AvatarRetrieveResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -661,7 +664,8 @@ export namespace AvatarRetrieveResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -768,7 +772,7 @@ export namespace AvatarRetrieveResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -800,7 +804,8 @@ export namespace AvatarRetrieveResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -913,7 +918,7 @@ export namespace AvatarRetrieveResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -945,7 +950,8 @@ export namespace AvatarRetrieveResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -1062,7 +1068,7 @@ export namespace AvatarUpdateResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -1094,7 +1100,8 @@ export namespace AvatarUpdateResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -1201,7 +1208,7 @@ export namespace AvatarUpdateResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -1233,7 +1240,8 @@ export namespace AvatarUpdateResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -1346,7 +1354,7 @@ export namespace AvatarUpdateResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -1378,7 +1386,8 @@ export namespace AvatarUpdateResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -1495,7 +1504,7 @@ export namespace AvatarListResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -1527,7 +1536,8 @@ export namespace AvatarListResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -1634,7 +1644,7 @@ export namespace AvatarListResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -1666,7 +1676,8 @@ export namespace AvatarListResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }
@@ -1779,7 +1790,7 @@ export namespace AvatarListResponse {
       name: string;
 
       /**
-       * The preset voice identifier.
+       * The preset voice identifier. New voices may be added over time.
        */
       presetId:
         | 'victoria'
@@ -1811,7 +1822,8 @@ export namespace AvatarListResponse {
         | 'zach'
         | 'violet'
         | 'roman'
-        | 'luna';
+        | 'luna'
+        | (string & {});
 
       type: 'runway-live-preset';
     }

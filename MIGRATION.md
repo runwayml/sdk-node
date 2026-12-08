@@ -82,6 +82,7 @@ This affects the following methods:
 - `client.voices.update()`
 - `client.voices.list()`
 - `client.workflows.run()`
+- `client.modelCatalog.list()`
 
 ### Removed `httpAgent` in favor of `fetchOptions`
 

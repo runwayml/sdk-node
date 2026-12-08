@@ -423,7 +423,7 @@ Types:
 
 Methods:
 
-- <code title="get /v1/model_catalog">client.modelCatalog.<a href="./src/resources/model-catalog.ts">list</a>() -> ModelCatalogListResponse</code>
+- <code title="get /v1/model_catalog">client.modelCatalog.<a href="./src/resources/model-catalog.ts">list</a>({ ...params }) -> ModelCatalogListResponse</code>
 
 # WorkflowInvocations
 

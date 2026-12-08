@@ -84,7 +84,9 @@ export type TextToVideoCreateParams =
   | TextToVideoCreateParams.Kling4Flash
   | TextToVideoCreateParams.Hailuo3Highspeed
   | TextToVideoCreateParams.Hailuo3Lite
-  | TextToVideoCreateParams.Seedance2_5Flash;
+  | TextToVideoCreateParams.Seedance2_5Flash
+  | TextToVideoCreateParams.Happywan
+  | TextToVideoCreateParams.HappywanPrime;
 
 export declare namespace TextToVideoCreateParams {
   export interface Gen4_5 {
@@ -2051,6 +2053,222 @@ export declare namespace TextToVideoCreateParams {
   }
 
   export namespace Seedance2_5Flash {
+    /**
+     * An audio reference allows the model to use the audio as additional context for
+     * the output.
+     */
+    export interface ReferenceAudio {
+      type: 'audio';
+
+      /**
+       * A HTTPS URL, Runway upload URI, or base64 data URI (e.g.
+       * `data:audio/mp3;base64,...`, up to 5MB) containing an encoded audio. See
+       * [our docs](/assets/inputs#audio) on audio inputs for more information.
+       */
+      uri: string;
+    }
+
+    export interface Reference {
+      /**
+       * A HTTPS URL, Runway upload URI, or base64 data URI (e.g.
+       * `data:image/png;base64,...`, up to 5MB) containing an encoded image. See
+       * [our docs](/assets/inputs#images) on image inputs for more information.
+       */
+      uri: string;
+    }
+
+    /**
+     * A video reference allows the model to use the video as additional context for
+     * the output.
+     */
+    export interface ReferenceVideo {
+      type: 'video';
+
+      /**
+       * A HTTPS URL, Runway upload URI, or base64 data URI (e.g.
+       * `data:video/mp4;base64,...`, up to 5MB) containing an encoded video. See
+       * [our docs](/assets/inputs#videos) on video inputs for more information.
+       */
+      uri: string;
+    }
+  }
+
+  export interface Happywan {
+    model: 'happywan';
+
+    /**
+     * A text prompt describing the output. Refer to inputs as Image 1, Video 1 or
+     * Audio 1, numbered in the order you add each type.
+     */
+    promptText: string;
+
+    /**
+     * Whether to generate audio with the video.
+     */
+    audio?: boolean;
+
+    /**
+     * The number of seconds of duration for the output video.
+     */
+    duration?: number;
+
+    /**
+     * The resolution of the output video, as `<width>:<height>`, or `auto_480p`,
+     * `auto_720p` or `auto_1080p` to follow the framing of the inputs at that quality
+     * tier.
+     */
+    ratio?:
+      | '992:432'
+      | '854:480'
+      | '752:560'
+      | '640:640'
+      | '560:752'
+      | '480:854'
+      | '1470:630'
+      | '1280:720'
+      | '1112:834'
+      | '960:960'
+      | '834:1112'
+      | '720:1280'
+      | '2206:946'
+      | '1920:1080'
+      | '1664:1248'
+      | '1440:1440'
+      | '1248:1664'
+      | '1080:1920'
+      | 'auto_480p'
+      | 'auto_720p'
+      | 'auto_1080p';
+
+    /**
+     * An optional array of audio references, each 2 to 45 seconds long. The combined
+     * duration across all audio references must not exceed 45 seconds.
+     */
+    referenceAudio?: Array<Happywan.ReferenceAudio>;
+
+    /**
+     * Images of characters, objects or styles to use in the video (up to 50). See
+     * [our docs](/assets/inputs#images) on image inputs for more information.
+     */
+    references?: Array<Happywan.Reference>;
+
+    /**
+     * An optional array of video references, each 2 to 45 seconds long. The combined
+     * duration across all video references must not exceed 45 seconds. See
+     * [our docs](/assets/inputs#videos) on video inputs for more information.
+     */
+    referenceVideos?: Array<Happywan.ReferenceVideo>;
+  }
+
+  export namespace Happywan {
+    /**
+     * An audio reference allows the model to use the audio as additional context for
+     * the output.
+     */
+    export interface ReferenceAudio {
+      type: 'audio';
+
+      /**
+       * A HTTPS URL, Runway upload URI, or base64 data URI (e.g.
+       * `data:audio/mp3;base64,...`, up to 5MB) containing an encoded audio. See
+       * [our docs](/assets/inputs#audio) on audio inputs for more information.
+       */
+      uri: string;
+    }
+
+    export interface Reference {
+      /**
+       * A HTTPS URL, Runway upload URI, or base64 data URI (e.g.
+       * `data:image/png;base64,...`, up to 5MB) containing an encoded image. See
+       * [our docs](/assets/inputs#images) on image inputs for more information.
+       */
+      uri: string;
+    }
+
+    /**
+     * A video reference allows the model to use the video as additional context for
+     * the output.
+     */
+    export interface ReferenceVideo {
+      type: 'video';
+
+      /**
+       * A HTTPS URL, Runway upload URI, or base64 data URI (e.g.
+       * `data:video/mp4;base64,...`, up to 5MB) containing an encoded video. See
+       * [our docs](/assets/inputs#videos) on video inputs for more information.
+       */
+      uri: string;
+    }
+  }
+
+  export interface HappywanPrime {
+    model: 'happywan_prime';
+
+    /**
+     * A text prompt describing the output. Refer to inputs as Image 1, Video 1 or
+     * Audio 1, numbered in the order you add each type.
+     */
+    promptText: string;
+
+    /**
+     * Whether to generate audio with the video.
+     */
+    audio?: boolean;
+
+    /**
+     * The number of seconds of duration for the output video.
+     */
+    duration?: number;
+
+    /**
+     * The resolution of the output video, as `<width>:<height>`, or `auto_480p`,
+     * `auto_720p` or `auto_1080p` to follow the framing of the inputs at that quality
+     * tier.
+     */
+    ratio?:
+      | '992:432'
+      | '854:480'
+      | '752:560'
+      | '640:640'
+      | '560:752'
+      | '480:854'
+      | '1470:630'
+      | '1280:720'
+      | '1112:834'
+      | '960:960'
+      | '834:1112'
+      | '720:1280'
+      | '2206:946'
+      | '1920:1080'
+      | '1664:1248'
+      | '1440:1440'
+      | '1248:1664'
+      | '1080:1920'
+      | 'auto_480p'
+      | 'auto_720p'
+      | 'auto_1080p';
+
+    /**
+     * An optional array of audio references, each 2 to 45 seconds long. The combined
+     * duration across all audio references must not exceed 45 seconds.
+     */
+    referenceAudio?: Array<HappywanPrime.ReferenceAudio>;
+
+    /**
+     * Images of characters, objects or styles to use in the video (up to 50). See
+     * [our docs](/assets/inputs#images) on image inputs for more information.
+     */
+    references?: Array<HappywanPrime.Reference>;
+
+    /**
+     * An optional array of video references, each 2 to 45 seconds long. The combined
+     * duration across all video references must not exceed 45 seconds. See
+     * [our docs](/assets/inputs#videos) on video inputs for more information.
+     */
+    referenceVideos?: Array<HappywanPrime.ReferenceVideo>;
+  }
+
+  export namespace HappywanPrime {
     /**
      * An audio reference allows the model to use the audio as additional context for
      * the output.

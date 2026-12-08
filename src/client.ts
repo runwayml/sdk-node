@@ -71,7 +71,7 @@ import {
   ImageUpscaleCreateParams,
   ImageUpscaleCreateResponse,
 } from './resources/image-upscale';
-import { ModelCatalog, ModelCatalogListResponse } from './resources/model-catalog';
+import { ModelCatalog, ModelCatalogListParams, ModelCatalogListResponse } from './resources/model-catalog';
 import {
   DeprecatedLivekit,
   RealtimeSessionCreateParams,
@@ -1300,7 +1300,11 @@ export declare namespace RunwayML {
     type WorkflowRunParams as WorkflowRunParams,
   };
 
-  export { ModelCatalog as ModelCatalog, type ModelCatalogListResponse as ModelCatalogListResponse };
+  export {
+    ModelCatalog as ModelCatalog,
+    type ModelCatalogListResponse as ModelCatalogListResponse,
+    type ModelCatalogListParams as ModelCatalogListParams,
+  };
 
   export {
     WorkflowInvocations as WorkflowInvocations,
