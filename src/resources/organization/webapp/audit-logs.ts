@@ -123,6 +123,7 @@ export interface AuditLogRetrieveResponse {
     | 'GenerationCreated'
     | 'StudioSessionOpened'
     | 'AppStudioAiRunOpened'
+    | 'AppStudioConnectorRunOpened'
     | 'AppStudioAppCreated'
     | 'AppStudioAppPublished'
     | 'AppStudioAppVisibilityChanged'
@@ -278,6 +279,8 @@ export namespace AuditLogRetrieveResponse {
     'Ad revision ID'?: string;
 
     'Ad revision number'?: string;
+
+    'Ad sync batch ID'?: string;
 
     'Ad sync end date'?: string;
 
@@ -456,6 +459,8 @@ export namespace AuditLogRetrieveResponse {
     Promotion?: string;
 
     Provider?: string;
+
+    Reactivated?: boolean;
 
     'Read or write'?: string;
 
@@ -630,6 +635,7 @@ export interface AuditLogListResponse {
     | 'GenerationCreated'
     | 'StudioSessionOpened'
     | 'AppStudioAiRunOpened'
+    | 'AppStudioConnectorRunOpened'
     | 'AppStudioAppCreated'
     | 'AppStudioAppPublished'
     | 'AppStudioAppVisibilityChanged'
@@ -755,6 +761,8 @@ export namespace AuditLogListResponse {
     'Ad revision ID'?: string;
 
     'Ad revision number'?: string;
+
+    'Ad sync batch ID'?: string;
 
     'Ad sync end date'?: string;
 
@@ -934,6 +942,8 @@ export namespace AuditLogListResponse {
 
     Provider?: string;
 
+    Reactivated?: boolean;
+
     'Read or write'?: string;
 
     Reason?: string | null;
@@ -1063,15 +1073,16 @@ export interface AuditLogListParams extends CursorPageParams {
    * `AgentConnectorConnected`, `AgentConnectorDisconnected`,
    * `AgentConnectorAssetExported`, `AgentConnectorSessionEnabled`,
    * `AgentConnectorSessionDisabled`, `GenerationCreated`, `StudioSessionOpened`,
-   * `AppStudioAiRunOpened`, `AppStudioAppCreated`, `AppStudioAppPublished`,
-   * `AppStudioAppVisibilityChanged`, `AppStudioAppRenamed`, `AppStudioAppDeleted`,
-   * `AppStudioAppCoOwnerChanged`, `AppStudioAppSecretChanged`,
-   * `AppStudioAppRunwayAccessGranted`, `AppStudioAppRunwayAccessRevoked`,
-   * `AppStudioConnectorConnected`, `AppStudioConnectorDisconnected`,
-   * `AppStudioConnectorAppGranted`, `AppStudioConnectorAppRevoked`,
-   * `AppStudioConnectorPolicyChanged`, `AppStudioConnectorToolCalled`,
-   * `AccountLinkCreated`, `AccountLinkDeleted`, `AdConnectionAuthorizationStarted`,
-   * `AdConnectionConnected`, `AdAccountSelectionUpdated`, `AdAccountSyncRequested`,
+   * `AppStudioAiRunOpened`, `AppStudioConnectorRunOpened`, `AppStudioAppCreated`,
+   * `AppStudioAppPublished`, `AppStudioAppVisibilityChanged`, `AppStudioAppRenamed`,
+   * `AppStudioAppDeleted`, `AppStudioAppCoOwnerChanged`,
+   * `AppStudioAppSecretChanged`, `AppStudioAppRunwayAccessGranted`,
+   * `AppStudioAppRunwayAccessRevoked`, `AppStudioConnectorConnected`,
+   * `AppStudioConnectorDisconnected`, `AppStudioConnectorAppGranted`,
+   * `AppStudioConnectorAppRevoked`, `AppStudioConnectorPolicyChanged`,
+   * `AppStudioConnectorToolCalled`, `AccountLinkCreated`, `AccountLinkDeleted`,
+   * `AdConnectionAuthorizationStarted`, `AdConnectionConnected`,
+   * `AdAccountSelectionUpdated`, `AdAccountSyncRequested`,
    * `AdConnectionDisconnected`, `AdWorkspaceOnboardingUpdated`,
    * `AdCreativeReviewSubmitted`, `AdCreativeReviewCancelled`,
    * `AdCreativeReviewDecided`, `AdCreativeApprovalRevoked`, `AdCreativeArchived`,

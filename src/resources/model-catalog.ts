@@ -21,8 +21,11 @@ export class ModelCatalog extends APIResource {
    * errors: the caller's region, the organization's country lock, daily task limits,
    * credits, and provider outages.
    */
-  list(options?: RequestOptions): APIPromise<ModelCatalogListResponse> {
-    return this._client.get('/v1/model_catalog', options);
+  list(
+    query: ModelCatalogListParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<ModelCatalogListResponse> {
+    return this._client.get('/v1/model_catalog', { query, ...options });
   }
 }
 
@@ -97,6 +100,18 @@ export namespace ModelCatalogListResponse {
       state: 'available' | 'gated';
 
       /**
+       * JSON Schema (draft-2020-12) for the request body accepted by `path` for this
+       * `model` value, tailored to the organization’s enabled features. Omitted unless
+       * `includeSchema=true` on an `available` advertised entry.
+       */
+      inputSchema?: { [key: string]: unknown };
+
+      /**
+       * Advertised credit pricing for a model on this endpoint.
+       */
+      price?: Entry.Price | null;
+
+      /**
        * Why a request for a gated model would be refused.
        */
       reason?: string;
@@ -111,6 +126,57 @@ export namespace ModelCatalogListResponse {
        * `reason`.
        */
       reasonCode?: string;
+    }
+
+    export namespace Entry {
+      /**
+       * Advertised credit pricing for a model on this endpoint.
+       */
+      export interface Price {
+        /**
+         * Base or default rate in the declared unit. Caller-selected options such as
+         * audio, higher resolutions, reference inputs, or per-task minimums can increase
+         * cost.
+         */
+        credits: number;
+
+        /**
+         * The billing unit that `credits` is quoted in.
+         */
+        unit:
+          | 'credits_per_second'
+          | 'credits_per_image'
+          | 'credits_per_mesh'
+          | 'credits_per_frame'
+          | 'credits_per_input_character'
+          | 'credits_per_output_second'
+          | 'credits_per_input_second';
+
+        /**
+         * Charge in credits when the request omits the billable quantity.
+         */
+        defaultCredits?: number;
+
+        /**
+         * Highest rate in the declared unit when caller-selected options change the rate.
+         */
+        maximumCredits?: number;
+
+        /**
+         * Known request-level minimum charge in credits.
+         */
+        minimumCredits?: number;
+
+        /**
+         * Rounding applied after dividing the billable quantity by `unitsPerCharge`.
+         */
+        quantityRounding?: 'floor' | 'ceil';
+
+        /**
+         * Quantity of the declared unit covered by each `credits` charge; defaults to 1.
+         */
+        unitsPerCharge?: number;
+      }
     }
   }
 
@@ -139,6 +205,18 @@ export namespace ModelCatalogListResponse {
     state: 'available' | 'gated';
 
     /**
+     * JSON Schema (draft-2020-12) for the request body accepted by `path` for this
+     * `model` value, tailored to the organization’s enabled features. Omitted unless
+     * `includeSchema=true` on an `available` advertised entry.
+     */
+    inputSchema?: { [key: string]: unknown };
+
+    /**
+     * Advertised credit pricing for a model on this endpoint.
+     */
+    price?: UngroupedEntry.Price | null;
+
+    /**
      * Why a request for a gated model would be refused.
      */
     reason?: string;
@@ -154,8 +232,88 @@ export namespace ModelCatalogListResponse {
      */
     reasonCode?: string;
   }
+
+  export namespace UngroupedEntry {
+    /**
+     * Advertised credit pricing for a model on this endpoint.
+     */
+    export interface Price {
+      /**
+       * Base or default rate in the declared unit. Caller-selected options such as
+       * audio, higher resolutions, reference inputs, or per-task minimums can increase
+       * cost.
+       */
+      credits: number;
+
+      /**
+       * The billing unit that `credits` is quoted in.
+       */
+      unit:
+        | 'credits_per_second'
+        | 'credits_per_image'
+        | 'credits_per_mesh'
+        | 'credits_per_frame'
+        | 'credits_per_input_character'
+        | 'credits_per_output_second'
+        | 'credits_per_input_second';
+
+      /**
+       * Charge in credits when the request omits the billable quantity.
+       */
+      defaultCredits?: number;
+
+      /**
+       * Highest rate in the declared unit when caller-selected options change the rate.
+       */
+      maximumCredits?: number;
+
+      /**
+       * Known request-level minimum charge in credits.
+       */
+      minimumCredits?: number;
+
+      /**
+       * Rounding applied after dividing the billable quantity by `unitsPerCharge`.
+       */
+      quantityRounding?: 'floor' | 'ceil';
+
+      /**
+       * Quantity of the declared unit covered by each `credits` charge; defaults to 1.
+       */
+      unitsPerCharge?: number;
+    }
+  }
+}
+
+export interface ModelCatalogListParams {
+  /**
+   * Filter entries to a single generation endpoint path (for example
+   * `/v1/text_to_image`). Returns 400 if the endpoint is unknown.
+   */
+  endpoint?: string;
+
+  /**
+   * When `true`, include advertised credit pricing (`price`) for each `available`
+   * advertised entry.
+   */
+  includePrice?: 'true' | 'false';
+
+  /**
+   * When `true`, include a draft-2020-12 JSON Schema (`inputSchema`) for each
+   * `available` advertised entry. Covers static request shape; submit-time asset,
+   * cross-field, and policy checks still apply.
+   */
+  includeSchema?: 'true' | 'false';
+
+  /**
+   * Filter entries to a single `model` request name (for example `gen4_image`).
+   */
+  model?: string;
 }
 
 export declare namespace ModelCatalog {
-  export { type ModelCatalogListResponse as ModelCatalogListResponse };
+  export {
+    type ModelCatalogListResponse as ModelCatalogListResponse,
+    type ModelCatalogListParams as ModelCatalogListParams,
+  };
 }

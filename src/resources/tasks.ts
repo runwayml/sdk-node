@@ -275,12 +275,6 @@ export namespace TaskRetrieveResponse {
     status: 'SUCCEEDED';
 
     /**
-     * The ads an ad generation task made. Each URI matches the output URL at the same
-     * index.
-     */
-    ads?: Array<Succeeded.Ad>;
-
-    /**
      * Layer details for successful layer decomposition tasks. Each URI matches the
      * output URL at the same index.
      */
@@ -297,31 +291,6 @@ export namespace TaskRetrieveResponse {
        * Credits charged for this task.
        */
       credits: number;
-    }
-
-    export interface Ad {
-      /**
-       * Which version this is, such as "9:16, Spanish".
-       */
-      label: string;
-
-      mediaType: 'image' | 'video';
-
-      /**
-       * An ephemeral URL for this ad, matching output at the same index.
-       */
-      uri: string;
-
-      durationSeconds?: number;
-
-      height?: number;
-
-      /**
-       * The post copy to run with the ad, when there is any.
-       */
-      postText?: string;
-
-      width?: number;
     }
 
     export interface Layer {

@@ -53,7 +53,7 @@ export {
   type ImageUpscaleCreateResponse,
   type ImageUpscaleCreateParams,
 } from './image-upscale';
-export { ModelCatalog, type ModelCatalogListResponse } from './model-catalog';
+export { ModelCatalog, type ModelCatalogListResponse, type ModelCatalogListParams } from './model-catalog';
 export {
   Organization,
   type OrganizationRetrieveResponse,
