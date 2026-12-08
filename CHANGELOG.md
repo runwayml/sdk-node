@@ -1,5 +1,37 @@
 # Changelog
 
+## [4.32.0](https://github.com/runwayml/sdk-node/compare/v4.31.1...v4.32.0) (2026-12-08)
+
+
+### Features
+
+* add `data.metadata.Ad sync batch ID`, `data.metadata.Reactivated`, and `action` values `AppStudioConnectorRunOpened` to `organization.webapp.auditLogs.list()` responses ([6d76b60](https://github.com/runwayml/sdk-node/commit/6d76b6057a48e1e112fcd1a6f266258a7c1d2906))
+* add `endpoint`, `includePrice`, `includeSchema`, and `model` to `modelCatalog.list()` ([6d76b60](https://github.com/runwayml/sdk-node/commit/6d76b6057a48e1e112fcd1a6f266258a7c1d2906))
+* add `metadata.Ad sync batch ID`, `metadata.Reactivated`, and `action` values `AppStudioConnectorRunOpened` to `organization.webapp.auditLogs.retrieve()` responses ([6d76b60](https://github.com/runwayml/sdk-node/commit/6d76b6057a48e1e112fcd1a6f266258a7c1d2906))
+* add `models.entries.inputSchema`, `models.entries.price`, `ungroupedEntries.inputSchema`, and `ungroupedEntries.price` to `modelCatalog.list()` responses ([6d76b60](https://github.com/runwayml/sdk-node/commit/6d76b6057a48e1e112fcd1a6f266258a7c1d2906))
+* add HappyWan (`happywan`) model to image-to-video, text-to-video, and video-to-video ([6d76b60](https://github.com/runwayml/sdk-node/commit/6d76b6057a48e1e112fcd1a6f266258a7c1d2906))
+* add HappyWan and HappyWan Prime models ([6d76b60](https://github.com/runwayml/sdk-node/commit/6d76b6057a48e1e112fcd1a6f266258a7c1d2906))
+* add HappyWan Prime (`happywan_prime`) model to image-to-video, text-to-video, and video-to-video ([6d76b60](https://github.com/runwayml/sdk-node/commit/6d76b6057a48e1e112fcd1a6f266258a7c1d2906))
+* add models `happywan`, `happywan_prime`, and `seed_audio_1_5` to `organization.retrieve()` and `organization.retrieveUsage()` responses ([6d76b60](https://github.com/runwayml/sdk-node/commit/6d76b6057a48e1e112fcd1a6f266258a7c1d2906))
+
+
+### Bug Fixes
+
+* **client:** wait 30 minutes by default in waitForTaskOutput() and say the task is still running on timeout ([acf2b15](https://github.com/runwayml/sdk-node/commit/acf2b15e13d134bc96fa858e6d7fd58ee2f942ee))
+* **client:** wait 30 minutes by default in waitForTaskOutput() and say the task is still running on timeout ([3e609a5](https://github.com/runwayml/sdk-node/commit/3e609a53572f60499694981f076522eab03ad157))
+* remove `ads` from `tasks.retrieve()` responses ([6d76b60](https://github.com/runwayml/sdk-node/commit/6d76b6057a48e1e112fcd1a6f266258a7c1d2906))
+* **uploads:** retry the storage upload in createEphemeral ([f46057f](https://github.com/runwayml/sdk-node/commit/f46057fb8397636ede156392b20a2784c3ad4346))
+
+
+### Chores
+
+* regenerate SDKs ([0ba3953](https://github.com/runwayml/sdk-node/commit/0ba3953c966b152aa790dd9c9cfe8c22e49cc118))
+
+
+### Refactors
+
+* **uploads:** move storage upload retry logic into src/lib ([7283a40](https://github.com/runwayml/sdk-node/commit/7283a407d9ca40e80c655fc383b3eeff6fbae4de))
+
 ## [4.31.1](https://github.com/runwayml/sdk-node/compare/v4.31.0...v4.31.1) (2026-12-04)
 
 
