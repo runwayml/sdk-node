@@ -7,6 +7,7 @@ import { toFile } from '../internal/to-file';
 import type { Fetch } from '../internal/builtin-types';
 import * as Errors from '../core/error';
 import { castToError } from '../internal/errors';
+import { retryStorageUpload } from '../lib/upload-retry';
 
 interface RunwayUploadStartedResponse {
   runwayUri: string;
@@ -93,15 +94,13 @@ export class Uploads extends APIResource {
     });
 
     const timeout = options?.timeout ?? this._client.timeout;
+    const maxRetries = options?.maxRetries ?? this._client.maxRetries;
     // Access private fetch - using type assertion as it's needed for direct upload
     const fetch = (this._client as unknown as { fetch: Fetch }).fetch;
-    await uploadFileToStorage(
-      placeholder.uploadUrl,
-      placeholder.fields,
-      fileObj,
-      fileMetadata,
-      timeout,
-      fetch,
+    await retryStorageUpload(
+      () =>
+        uploadFileToStorage(placeholder.uploadUrl, placeholder.fields, fileObj, fileMetadata, timeout, fetch),
+      maxRetries,
     );
 
     return { uri: placeholder.runwayUri };
