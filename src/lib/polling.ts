@@ -5,6 +5,42 @@ import { WorkflowInvocationRetrieveResponse } from '../resources/workflow-invoca
 
 const POLL_TIME = 6000; // 6 seconds
 const POLL_JITTER = 3000; // 3 seconds
+const DEFAULT_TIMEOUT = 30 * 60 * 1000; // 30 minutes: long video generations can exceed 10
+
+const IN_PROGRESS_STATUSES = ['THROTTLED', 'PENDING', 'RUNNING'];
+
+function formatDuration(ms: number): string {
+  if (ms >= 60 * 1000) {
+    const minutes = Math.round((ms / (60 * 1000)) * 10) / 10;
+    return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
+  }
+  const seconds = Math.round((ms / 1000) * 10) / 10;
+  return `${seconds} ${seconds === 1 ? 'second' : 'seconds'}`;
+}
+
+/**
+ * Builds the timeout error message. When the task is still in progress, it says so
+ * and how to retrieve it, so callers fetch the result instead of creating (and paying
+ * for) a new task.
+ */
+function timedOutMessage(
+  noun: 'task' | 'workflow invocation',
+  details: { id: string; status: string; progress?: number },
+  timeout: number | null | undefined,
+  retrieveCall: string,
+): string {
+  const after = timeout != null ? ` after ${formatDuration(timeout)}` : '';
+  if (!IN_PROGRESS_STATUSES.includes(details.status)) {
+    return `Stopped waiting for ${noun} ${details.id}${after}: unexpected status ${details.status}.`;
+  }
+  const progress =
+    typeof details.progress === 'number' ? ` (${Math.round(details.progress * 100)}% done)` : '';
+  return (
+    `Stopped waiting for ${noun} ${details.id}${after}, but it is still ${details.status}${progress} ` +
+    `and will keep going. Retrieve it later with ${retrieveCall}('${details.id}') instead of creating a new one, ` +
+    `or pass a longer \`timeout\` to waitForTaskOutput().`
+  );
+}
 
 export class TaskFailedError extends Error {
   taskDetails: TaskRetrieveResponse;
@@ -17,8 +53,11 @@ export class TaskFailedError extends Error {
 
 export class TaskTimedOutError extends Error {
   taskDetails: TaskRetrieveResponse;
-  constructor(taskDetails: TaskRetrieveResponse) {
-    super('Task timed out');
+  /**
+   * @param timeout How long the caller waited, in milliseconds, for the message.
+   */
+  constructor(taskDetails: TaskRetrieveResponse, timeout?: number | null) {
+    super(timedOutMessage('task', taskDetails, timeout, 'client.tasks.retrieve'));
     this.taskDetails = taskDetails;
     this.name = 'TaskTimedOutError';
   }
@@ -27,8 +66,9 @@ export class TaskTimedOutError extends Error {
 export interface WaitForTaskOutputOptions {
   /**
    * The maximum amount of time to wait for the task to complete in milliseconds. If not
-   * specified, the default timeout is 10 minutes. Will raise a `TaskTimeoutError` if the
-   * task does not complete within the timeout. Setting this to `null` will wait
+   * specified, the default timeout is 30 minutes. Will raise a `TaskTimedOutError` if the
+   * task does not complete within the timeout. The task keeps running after the timeout:
+   * retrieve it with its ID rather than creating a new one. Setting this to `null` will wait
    * indefinitely (disabling the timeout). Disabling the timeout is not recommended.
    * as it may cause your server to experience issues if your Runway API organization
    * reaches its concurrency limit or if Runway experiences an outage.
@@ -68,8 +108,18 @@ export class WorkflowInvocationFailedError extends Error {
 
 export class WorkflowInvocationTimedOutError extends Error {
   invocationDetails: WorkflowInvocationRetrieveResponse;
-  constructor(invocationDetails: WorkflowInvocationRetrieveResponse) {
-    super('Workflow invocation timed out');
+  /**
+   * @param timeout How long the caller waited, in milliseconds, for the message.
+   */
+  constructor(invocationDetails: WorkflowInvocationRetrieveResponse, timeout?: number | null) {
+    super(
+      timedOutMessage(
+        'workflow invocation',
+        invocationDetails,
+        timeout,
+        'client.workflowInvocations.retrieve',
+      ),
+    );
     this.invocationDetails = invocationDetails;
     this.name = 'WorkflowInvocationTimedOutError';
   }
@@ -100,7 +150,7 @@ export function wrapAsWaitableResource<T extends { id: string }>(client: RunwayM
         // instead of surfacing as an unhandled rejection during the initial wait.
         const [output] = await Promise.all([responsePromise, skipInitialWait ? undefined : wait()]);
 
-        const { timeout = 60 * 10 * 1000 } = options ?? {};
+        const { timeout = DEFAULT_TIMEOUT } = options ?? {};
         const startTime = Date.now();
         let taskDetails: TaskRetrieveResponse;
         do {
@@ -116,7 +166,7 @@ export function wrapAsWaitableResource<T extends { id: string }>(client: RunwayM
           }
           await wait();
           if (timeout != null && Date.now() - startTime > timeout && !options?.abortSignal?.aborted) {
-            throw new TaskTimedOutError(taskDetails);
+            throw new TaskTimedOutError(taskDetails, timeout);
           }
         } while (['THROTTLED', 'PENDING', 'RUNNING'].includes(taskDetails.status));
         throw new TaskTimedOutError(taskDetails);
@@ -157,7 +207,7 @@ export function wrapAsWaitableWorkflowInvocation<T extends { id: string }>(clien
         // instead of surfacing as an unhandled rejection during the initial wait.
         const [output] = await Promise.all([responsePromise, skipInitialWait ? undefined : wait()]);
 
-        const { timeout = 60 * 10 * 1000 } = options ?? {};
+        const { timeout = DEFAULT_TIMEOUT } = options ?? {};
         const startTime = Date.now();
         let details: WorkflowInvocationRetrieveResponse;
         do {
@@ -173,7 +223,7 @@ export function wrapAsWaitableWorkflowInvocation<T extends { id: string }>(clien
           }
           await wait();
           if (timeout != null && Date.now() - startTime > timeout && !options?.abortSignal?.aborted) {
-            throw new WorkflowInvocationTimedOutError(details);
+            throw new WorkflowInvocationTimedOutError(details, timeout);
           }
         } while (['THROTTLED', 'PENDING', 'RUNNING'].includes(details.status));
         throw new WorkflowInvocationTimedOutError(details);
