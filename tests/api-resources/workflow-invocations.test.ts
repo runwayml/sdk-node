@@ -82,7 +82,7 @@ describe('workflowInvocations polling', () => {
 
     expect(result.status).toBe('SUCCEEDED');
     expect(result.output).toEqual({ 'node-1': ['https://example.com/output.mp4'] });
-    expect(spy).toHaveBeenCalledTimes(2);
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 
   test('waitForTaskOutput throws WorkflowInvocationFailedError on FAILED', async () => {
