@@ -152,12 +152,16 @@ export function wrapAsWaitableResource<T extends { id: string }>(client: RunwayM
 
         const { timeout = DEFAULT_TIMEOUT } = options ?? {};
         const startTime = Date.now();
+        // retrieve() already made the first status request. A create response only supplies the ID.
+        let initial = skipInitialWait && 'status' in output;
         let taskDetails: TaskRetrieveResponse;
         do {
           if (options?.abortSignal?.aborted) {
             throw new AbortError();
           }
-          taskDetails = await client.tasks.retrieve(output.id);
+          taskDetails =
+            initial ? (output as T & TaskRetrieveResponse) : await client.tasks.retrieve(output.id);
+          initial = false;
           if (taskDetails.status === 'SUCCEEDED') {
             return taskDetails;
           }
@@ -209,12 +213,18 @@ export function wrapAsWaitableWorkflowInvocation<T extends { id: string }>(clien
 
         const { timeout = DEFAULT_TIMEOUT } = options ?? {};
         const startTime = Date.now();
+        // retrieve() already made the first status request. A create response only supplies the ID.
+        let initial = skipInitialWait && 'status' in output;
         let details: WorkflowInvocationRetrieveResponse;
         do {
           if (options?.abortSignal?.aborted) {
             throw new AbortError();
           }
-          details = await client.workflowInvocations.retrieve(output.id);
+          details =
+            initial ?
+              (output as T & WorkflowInvocationRetrieveResponse)
+            : await client.workflowInvocations.retrieve(output.id);
+          initial = false;
           if (details.status === 'SUCCEEDED') {
             return details;
           }
